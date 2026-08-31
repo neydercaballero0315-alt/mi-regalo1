@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Dhapne y Lorena 💖</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: radial-gradient(ellipse at top, #3b0764 0%, #2a0549 40%, #1a0330 70%, #0f011f 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', cursive, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        /* 💖 PARTÍCULAS DE LUZ FLOTANTES */
+        .particula {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.6);
+            filter: blur(3px);
+            animation: flotar 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* 💖 FOTO EN EL CENTRO */
+        .foto {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            border: 6px solid #ffb6c1;
+            box-shadow:
+                0 0 25px #ff69b4,
+                0 0 50px #ff1493,
+                0 0 80px #ff69b4,
+                inset 0 0 25px rgba(255,20,147,0.4);
+            animation: latidoFoto 1.5s ease-in-out infinite;
+            z-index: 10;
+            overflow: hidden;
+            background-color: #2d004d;
+        }
+        .foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+        }
+        /* 💫 ANILLO DE LUZ DETRÁS DE LA FOTO */
+        .anillo-luz {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.2), inset 0 0 30px rgba(255, 215, 0, 0.1);
+            animation: expandir 2.5s ease-in-out infinite;
+            z-index: 9;
+        }
+        /* ❤️ CORAZONES A LOS LADOS */
+        .corazon-lado {
+            position: absolute;
+            font-size: 45px;
+            color: #ff1493;
+            text-shadow: 
+                0 0 15px #ff1493, 
+                0 0 30px #ff69b4,
+                0 0 45px #ff69b4;
+            animation: latidoCorazon 1.2s ease-in-out infinite;
+            z-index: 5;
+        }
+        .corazon-izq { top: 50%; left: 10%; transform: translateY(-50%); animation-delay: 0s; }
+        .corazon-der { top: 50%; right: 10%; transform: translateY(-50%); animation-delay: 0.3s; }
+        .corazon-izq2 { top: 34%; left: 6%; transform: translateY(-50%); animation-delay: 0.6s; font-size: 32px; color: #ff69b4; }
+        .corazon-der2 { top: 34%; right: 6%; transform: translateY(-50%); animation-delay: 0.9s; font-size: 32px; color: #ff69b4; }
+        .corazon-izq3 { top: 66%; left: 6%; transform: translateY(-50%); animation-delay: 0.45s; font-size: 38px; color: #ffb6c1; }
+        .corazon-der3 { top: 66%; right: 6%; transform: translateY(-50%); animation-delay: 0.75s; font-size: 38px; color: #ffb6c1; }
+        /* 💖 CORAZONES QUE SUBEN DESDE ABAJO */
+        .corazon-flotante {
+            position: absolute;
+            bottom: -50px;
+            color: #ff69b4;
+            opacity: 0.7;
+            animation: subir 10s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px #ff1493);
+            z-index: 2;
+        }
+        /* 💌 PALABRAS GIRANDO ALREDEDOR */
+        .anillo-texto {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 540px;
+            height: 540px;
+            animation: girar 25s linear infinite;
+        }
+        .anillo-texto span {
+            position: absolute;
+            font-size: 22px;
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 
+                0 0 8px #ffd700, 
+                0 0 16px #ffaa00,
+                0 0 25px #ffd700;
+            transform-origin: center;
+            letter-spacing: 2px;
+        }
+        /* 💖 MENSAJE DE ABAJO */
+        .mensaje {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            margin-top: 350px;
+            z-index: 11;
+            padding: 20px 40px;
+            background: radial-gradient(ellipse, rgba(75, 0, 130, 0.35), transparent 70%);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.15);
+        }
+        .mensaje h2 {
+            font-size: 34px;
+            color: #ffb6c1;
+            text-shadow: 
+                0 0 12px #ff69b4, 
+                0 0 25px #ff1493,
+                0 0 35px #ff69b4;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .mensaje p {
+            font-size: 24px;
+            color: #ffd700;
+            text-shadow: 
+                0 0 10px #ffd700, 
+                0 0 20px #ffaa00;
+            font-style: italic;
+        }
+        /* ⭐ ESTRELLITAS */
+        .estrella {
+            position: absolute;
+            color: #fff;
+            animation: parpadear 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 4px #fff);
+        }
+        /* ✨ ANIMACIONES */
+        @keyframes latidoFoto {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.06); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        @keyframes latidoCorazon {
+            0% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.35); }
+            100% { transform: translateY(-50%) scale(1); }
+        }
+        @keyframes girar {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        @keyframes parpadear {
+            0% { opacity: 0.15; }
+            50% { opacity: 1; }
+            100% { opacity: 0.15; }
+        }
+        @keyframes expandir {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.4; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+        }
+        @keyframes subir {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes flotar {
+            0% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-15px) translateX(10px); }
+            50% { transform: translateY(-8px) translateX(-8px); }
+            75% { transform: translateY(-20px) translateX(5px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+    </style>
+</head>
+<body>
+<!-- 💖 PARTÍCULAS DE LUZ -->
+<div class="particula" style="width: 80px; height: 80px; top: 15%; left: 8%; animation-delay: 0s;"></div>
+<div class="particula" style="width: 60px; height: 60px; top: 70%; left: 12%; animation-delay: 2s;"></div>
+<div class="particula" style="width: 100px; height: 100px; top: 10%; right: 10%; animation-delay: 4s; background: rgba(255, 215, 0, 0.3);"></div>
+<div class="particula" style="width: 70px; height: 70px; top: 75%; right: 8%; animation-delay: 6s;"></div>
+
+<!-- 💫 ANILLO DE LUZ DETRÁS DE LA FOTO -->
+<div class="anillo-luz"></div>
+
+<!-- ❤️ CORAZONES LATIENDO A LOS LADOS -->
+<div class="corazon-lado corazon-izq">❤️</div>
+<div class="corazon-lado corazon-der">❤️</div>
+<div class="corazon-lado corazon-izq2">💕</div>
+<div class="corazon-lado corazon-der2">💕</div>
+<div class="corazon-lado corazon-izq3">💗</div>
+<div class="corazon-lado corazon-der3">💗</div>
+
+<!-- 💖 FOTO -->
+<div class="foto">
+    <img src="familia.jpeg" alt="Foto de mi familia">
+</div>
+
+<!-- 💌 PALABRAS GIRANDO -->
+<div class="anillo-texto" id="anillo"></div>
+
+<!-- 💖 MENSAJE -->
+<div class="mensaje">
+    <h2>💖 Para mi hija Dhapne y mi compañera Lorena 💖</h2>
+    <p>✨ Son todo lo que necesito ✨</p>
+</div>
+
+<script>
+// 💌 TEXTO QUE GIRA ALREDEDOR
+const texto = "DHAPNE ♥ LORENA♥";
+const anillo = document.getElementById("spiral");
+const letras = texto.split("");
+const radio = 250;
+letras.forEach((letra, i) => {
+    if (letra === " ") return;
+    const total = letras.filter(l => l !== " ").length;
+    const angulo = (i / total) * Math.PI * 2;
+    const span = document.createElement("span");
+    span.textContent = letra;
+    const x = Math.cos(angulo) * radio;
+    const y = Math.sin(angulo) * radio;
+    span.style.left = `calc(50% + ${x}px - 10px)`;
+    span.style.top  = `calc(50% + ${y}px - 10px)`;
+    span.style.transform = `rotate(${angulo + Math.PI/2}rad)`;
+    anillo.appendChild(span);
+});
+
+// ⭐ ESTRELLITAS DE FONDO
+for (let i = 0; i < 100; i++) {
+    const estrella = document.createElement("div");
+    estrella.className = "estrella";
+    estrella.textContent = "✦";
+    estrella.style.left = Math.random() * 100 + "%";
+    estrella.style.top  = Math.random() * 100 + "%";
+    estrella.style.fontSize = (4 + Math.random() * 11) + "px";
+    estrella.style.animationDelay = Math.random() * 3 + "s";
+    estrella.style.opacity = 0.2 + Math.random() * 0.7;
+    document.body.appendChild(estrella);
+}
+
+// 💖 CORAZONES QUE FLOTAN Y SUBEN
+const emojisCorazon = ['❤️', '💕', '💗', '💖', '💘', '💝'];
+setInterval(() => {
+    const corazon = document.createElement("div");
+    corazon.className = "corazon-flotante";
+    corazon.textContent = emojisCorazon[Math.floor(Math.random() * emojisCorazon.length)];
+    corazon.style.left = (Math.random() * 100) + "%";
+    corazon.style.fontSize = (15 + Math.random() * 25) + "px";
+    corazon.style.animationDuration = (8 + Math.random() * 6) + "s";
+    document.body.appendChild(corazon);
+    setTimeout(() => corazon.remove(), 14000);
+}, 1200);
+</script>
+</body>
+</html>
